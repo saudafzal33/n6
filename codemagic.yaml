@@ -1,0 +1,37 @@
+workflows:
+  android-expo-release:
+    name: Android Expo Release (AAB)
+    instance_type: linux_x2
+    max_build_duration: 120
+    environment:
+      node: 18
+      java: 17
+      android_signing:
+        - nutriwalk_keystore
+      vars:
+        EXPO_NO_FLUTTER_DETECTION: "true"
+        # Set this in Codemagic UI
+        # EXPO_PUBLIC_API_BASE_URL: https://your-backend-url
+    scripts:
+      - name: Install dependencies
+        script: |
+          cd mobile
+          npm ci
+      - name: Expo prebuild (Android)
+        script: |
+          cd mobile
+          npx expo prebuild --platform android --clean
+      - name: Build Android AAB
+        script: |
+          cd mobile/android
+          chmod +x gradlew
+          ./gradlew bundleRelease
+    artifacts:
+      - mobile/android/app/build/outputs/bundle/release/*.aab
+    publishing:
+      email:
+        recipients:
+          - saudafzal33@gmail.com
+        notify:
+          success: true
+          failure: true

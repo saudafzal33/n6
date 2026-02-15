@@ -1,0 +1,9 @@
+{
+  "expo": {
+    "name": "NutriWalk AI",
+    "slug": "nutriwalk-ai",
+    "android": {
+      "package": "com.nutriwalk.ai"
+    }
+  }
+}
